@@ -1,0 +1,5 @@
+Tool: Gemini (image). Generate 3-4, keep the best as assets/raw/stairs.png. Crop out any watermark.
+
+A narrow, dark back staircase inside a five-storey St Petersburg tenement in 1865, seen from a few steps below, looking up. Worn stone steps, a greasy wooden handrail, peeling plaster walls, a small dirty window on the landing letting in thin evening light, a closed door on the landing above with a little bell pull beside it. No people. Oil painting in the style of 19th-century Russian realist genre painting (Vasily Perov, Pavel Fedotov): muted browns and greys, dim light, visible brushwork, slightly cracked varnish. Landscape, 4:3. No text, no signature.
+
+Book reference: "The staircase was dark and narrow, a 'back staircase'." (Part I, ch. 1)

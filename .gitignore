@@ -1,0 +1,5 @@
+.venv/
+test/shots/
+__pycache__/
+assets/candidates/*/
+m0.html

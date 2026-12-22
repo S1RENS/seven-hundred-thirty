@@ -1,0 +1,130 @@
+# The whole game's look lives in this file. Edit, then rerun:
+#   .venv/bin/python tools/treat.py          (chosen treatment only)
+#   .venv/bin/python tools/treat.py --all    (every treatment + m0.html comparison page)
+
+treatment = "etching"  # dither | etching | duotone  (etching chosen 28 Oct 2026, M0)
+
+[output]
+widths = [1600, 800]
+
+[colors]
+ink = "#1d1a17"
+paper = "#ebe3d3"
+yellow = "#d8b440"     # Dostoevsky's sickly Petersburg yellow; the only colour allowed
+
+[tone]
+equalize = 0.5         # 0..1 pull towards an even tonal spread; unifies dark oils and pale prints
+clarity_radius = 40    # large-radius local contrast, px at 1600 wide
+clarity_percent = 60
+sharpen_radius = 2.0
+sharpen_percent = 120
+clip_low = 1.0         # % of darkest pixels forced to full ink
+clip_high = 99.0       # % of brightest pixels forced to paper
+gamma = 1.0            # >1 lightens the midtones, <1 darkens them
+
+[dither]
+pixel_scale = 2        # each dither dot is NxN output pixels; 2 = chunky, Obra Dinn-like
+[dither.tone]
+gamma = 1.4            # 1-bit loses shadow detail first, so open the shadows up
+clarity_percent = 90
+
+[etching]
+period = 6             # px between engraved lines at 1600 wide
+cross_below = 0.42     # tones darker than this get a second, crossing set of lines
+wobble = 1.5           # px of hand-wobble in the lines
+paper_above = 0.8      # tones lighter than this stay bare paper, as an engraver would leave them
+[etching.tone]
+gamma = 1.15
+
+[duotone]
+mid = "#7a5f45"
+grain = 0.05
+vignette = 0.35
+[duotone.tone]
+equalize = 0.3
+
+[accent]
+mode = "hue"           # hue | none. A raw/<name>.mask.png (white = yellow) always wins.
+hue_min = 25           # degrees, orange-yellow ...
+hue_max = 62           # ... to yellow
+sat_min = 0.35
+val_min = 0.35
+softness = 3           # blur radius of the mask edge, px at 1600 wide
+strength = 0.9
+# regions = [{ box = [l, t, r, b], val_min = 0.6 }, ...] limits hue isolation to
+# boxes (fractions of the image), each with optional threshold overrides.
+
+# Per-image overrides: any key above, nested the same way.
+# crop = [left, top, right, bottom] as fractions of the source.
+[images.haymarket]
+crop = [0.032, 0.036, 0.968, 0.932]   # drop the lithograph's border and caption
+accent.mode = "none"
+tone.equalize = 0.15   # mostly flat sky: full equalising would grey it into lines
+
+[images.haymarket.motion]   # "The heat in the street was terrible": haze over the far houses and the crowd;
+kind = "heat"               # the foreground carts stay sharp, as they would. Heat rises; water runs toward you
+polys = [[[-0.05, 0.6], [1.05, 0.6], [1.05, 0.88], [-0.05, 0.88]]]
+amp = 1.6                   # px at the first output width
+wave = 16                   # px between ripples
+feather = 28                # px over which the motion fades out at the polygon's edge
+frames = 8
+ms = 120
+
+[images.tavern]
+accent.regions = [
+  { box = [0.55, 0.0, 1.0, 0.56], val_min = 0.62, sat_min = 0.4 },    # the sunset
+  { box = [0.03, 0.22, 0.53, 0.52], val_min = 0.38, sat_min = 0.45 },  # lit windows
+]
+
+[images.garret]
+accent.regions = [
+  { box = [0.52, 0.36, 0.64, 0.56], val_min = 0.45, sat_min = 0.5, hue_min = 28 },  # the candle
+]
+
+[images.canal-house]
+crop = [0.025, 0.02, 0.97, 0.87]      # glass-negative border and the scratched catalogue numbers
+accent.mode = "none"
+tone.clip_high = 88.0                 # a pale sky: let it go to bare paper
+
+[images.canal-house.motion]   # the water, not the barges moored in it
+kind = "water"
+polys = [[[0.356, 0.477], [0.413, 0.477], [0.413, 0.544], [0.359, 0.573], [0.35, 0.658], [0.348, 0.748], [0.431, 0.763],
+          [0.44, 0.859], [0.446, 1.05], [-0.05, 1.05], [-0.05, 0.788], [0.119, 0.782], [0.219, 0.721], [0.238, 0.62],
+          [0.331, 0.553]]]
+amp = 2.4
+wave = 9
+feather = 14
+frames = 12
+ms = 140
+
+[images.tavern-ch1]
+accent.mode = "none"
+
+[images.watch]
+crop = [0.18, 0.11, 0.82, 0.86]       # the watch, ring included
+pad_to = 1.6                          # widen the plain ground to the 16:10 plate
+accent.mode = "none"
+tone.equalize = 0.0                   # the grey ground must go to bare paper, not hatching
+tone.clip_high = 60.0                 # ground and dial are the brightest ~40%
+
+[images.stairs]
+accent.mode = "none"
+
+[images.yellow-room]
+# "yellow paper on the walls": the two side walls, traced as polygons because the ceiling
+# and floor share the wallpaper's hue; the lower edge follows the tops of the sofa and chairs
+
+[[images.yellow-room.accent.regions]]  # left wall, in sun
+poly = [[0.0, 0.0], [0.10, 0.0], [0.297, 0.152], [0.297, 0.555], [0.275, 0.537], [0.19, 0.522],
+        [0.165, 0.545], [0.125, 0.56], [0.10, 0.59], [0.09, 0.615], [0.0, 0.615]]
+hue_min = 32
+hue_max = 50
+sat_min = 0.35
+val_min = 0.4
+
+[[images.yellow-room.accent.regions]]  # right wall, in shade
+poly = [[0.825, 0.155], [0.873, 0.122], [0.873, 0.56], [0.825, 0.56]]
+hue_min = 27
+hue_max = 50
+sat_min = 0.35
+val_min = 0.28

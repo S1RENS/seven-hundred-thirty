@@ -1,0 +1,5 @@
+Tool: Gemini (image). Generate 3-4, keep the best as assets/raw/yellow-room.png. Crop out any watermark.
+
+A small room in a cheap St Petersburg flat in 1865, lit by the low evening sun coming through two small windows. Yellow wallpaper. Geraniums in pots and thin muslin curtains in the windows. Very old furniture of yellow wood: a sofa with a huge bent wooden back, an oval table in front of it, a dressing-table with a small looking-glass between the windows, plain chairs along the walls, two or three cheap prints in yellow frames. In the corner, a small icon with a tiny lamp burning in front of it. Everything spotlessly clean, the wooden floor brightly polished. A cotton curtain hangs over a doorway to a second tiny room. No people. Oil painting in the style of 19th-century Russian realist genre painting (Pavel Fedotov, Vasily Perov): muted colours, warm low sunlight, visible brushwork. Landscape, 4:3. No text, no signature.
+
+Book reference: "The little room into which the young man walked, with yellow paper on the walls, geraniums and muslin curtains in the windows, was brightly lighted up at that moment by the setting sun." (Part I, ch. 1)

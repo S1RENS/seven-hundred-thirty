@@ -1,0 +1,41 @@
+{
+  "stairs": {
+    "src": "stairs",
+    "caption": "He had successfully avoided meeting his landlady on the staircase.",
+    "credit": "AI fill-in (Gemini), from the prompt in assets/prompts/stairs.txt."
+  },
+  "street": {
+    "src": "haymarket",
+    "caption": "The heat in the street was terrible",
+    "credit": "Alexander Brullov, Sennaya Square, lithograph, 1822. Public domain.",
+    "fx": [
+      { "type": "loop", "src": "haymarket-motion" }
+    ]
+  },
+  "canal-house": {
+    "src": "canal-house",
+    "caption": "a huge house which on one side looked on to the canal, and on the other into the street",
+    "credit": "Anonymous photograph, the Fontanka, St Petersburg, 1869–72 (Agence Rol archive, BnF). Public domain.",
+    "fx": [
+      { "type": "loop", "src": "canal-house-motion" }
+    ]
+  },
+  "yellow-room": {
+    "src": "yellow-room",
+    "caption": "with yellow paper on the walls, geraniums and muslin curtains in the windows",
+    "credit": "AI fill-in (Gemini), from the prompt in assets/prompts/yellow-room.txt.",
+    "fx": [
+      { "type": "glow", "at": [ 0.343, 0.257 ], "r": 0.04 }
+    ]
+  },
+  "watch": {
+    "src": "watch",
+    "caption": "an old-fashioned flat silver watch, on the back of which was engraved a globe",
+    "credit": "Silver watch, c. 1870, Rijksmuseum BK-14995. CC0."
+  },
+  "tavern": {
+    "src": "tavern-ch1",
+    "caption": "a sticky little table in a dark and dirty corner",
+    "credit": "Andrey Popov, An Eating House, 1859. Public domain."
+  }
+}
